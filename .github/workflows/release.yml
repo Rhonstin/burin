@@ -39,7 +39,8 @@ jobs:
         include:
           - name: linux-x64
             os: ubuntu-22.04
-            args: ''
+            # The AppImage is built and repacked separately below.
+            args: --bundles deb,rpm
           - name: macos-arm64
             os: macos-latest
             args: --target aarch64-apple-darwin
@@ -79,3 +80,14 @@ jobs:
         with:
           releaseId: ${{ needs.create-release.outputs.release_id }}
           args: ${{ matrix.args }}
+
+      - name: Build, repack and upload the AppImage
+        if: runner.os == 'Linux'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm run tauri build -- --bundles appimage
+          for f in target/release/bundle/appimage/*.AppImage; do
+            scripts/fix-appimage.sh "$f"
+            gh release upload "${{ github.ref_name }}" "$f" --clobber
+          done

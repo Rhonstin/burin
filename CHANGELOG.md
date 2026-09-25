@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Linux AppImage: no longer bundles libwayland, which crashed WebKit on newer
+  distros ("Could not create default EGL display: EGL_BAD_PARAMETER"). The
+  v0.1.0 AppImage on the release page has been replaced with the fixed build.
+
 ## v0.1.0 — first preview
 
 First release of Burin, a Tauri v2 + Rust port of balenaEtcher.
