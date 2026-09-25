@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## v0.1.1
 
 - Linux AppImage: no longer bundles libwayland, which crashed WebKit on newer
-  distros ("Could not create default EGL display: EGL_BAD_PARAMETER"). The
-  v0.1.0 AppImage on the release page has been replaced with the fixed build.
+  distros such as Fedora 44 ("Could not create default EGL display: EGL_BAD_PARAMETER")
+- Release builds: one draft release per tag (parallel jobs no longer race)
 
 ## v0.1.0 — first preview
 
