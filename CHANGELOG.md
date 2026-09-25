@@ -1,0 +1,25 @@
+# Changelog
+
+## v0.1.0 — first preview
+
+First release of Burin, a Tauri v2 + Rust port of balenaEtcher.
+
+**Flashing**
+- Images from a file or an http(s) URL: raw (`.img`, `.iso`, …), `.gz`, `.xz`, `.bz2`, `.zst`, `.zip`
+- Streams and decompresses straight to the drive (no temporary files)
+- Several drives at once; a failing drive is dropped while the others finish
+- Read-back verification (xxh3-128), optional eject when done
+- URLs: exact image size via HTTP range requests, automatic resume after a dropped connection
+
+**Safety**
+- The privileged writer re-checks every target on its own: system drives need explicit
+  confirmation, write-protected and too-small drives and the drive holding the image are refused
+- Drives are opened exclusively (Linux `O_EXCL`), so a still-mounted drive is never written
+
+**Platforms**
+- Linux: tested on real drives (pkexec for elevation)
+- macOS (Apple silicon, Intel) and Windows: built by CI, not yet tested on real drives;
+  installers are unsigned
+
+**Not yet ported:** cloning a drive, `.dmg` images, skipping unused ext partitions,
+Raspberry Pi usbboot, auto-update, translations.

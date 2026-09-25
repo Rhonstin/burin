@@ -1,0 +1,11 @@
+Burin
+Copyright 2026 the Burin contributors
+
+Burin is a port of balenaEtcher (https://github.com/balena-io/etcher),
+Copyright 2016 balena.io, licensed under the Apache License, Version 2.0.
+Portions derived from it: drive/image compatibility rules
+(lib/shared/drive-constraints.ts), the supported extension list and the
+image/drive/flash icons (lib/gui/assets).
+
+"balena" and "Etcher" are trademarks of balena.io. Burin is not affiliated
+with or endorsed by balena.io.
