@@ -6,6 +6,7 @@ use std::process::Child;
 
 /// A process started with elevated rights.
 pub enum Elevated {
+    #[cfg_attr(windows, allow(dead_code))]
     Process(Child),
     #[cfg(windows)]
     Windows(windows::ProcessHandle),
@@ -14,8 +15,10 @@ pub enum Elevated {
 pub enum Exit {
     Code(i32),
     /// The user dismissed the password / UAC prompt.
+    #[cfg_attr(windows, allow(dead_code))] // UAC reports this from ShellExecuteExW instead.
     AuthCancelled,
     /// Elevation itself failed (not authorized, no polkit agent, ...).
+    #[cfg_attr(windows, allow(dead_code))]
     AuthFailed(String),
 }
 
