@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.2
+
+- Builds again on Rust 1.100+: tauri-build 2.8 handles cargo's new build-dir layout
+  (the sidecar used to be copied into `target/debug/build` and fail with "Is a directory")
+- New `burin-gpui` crate: an experimental native front end on GPUI, sharing
+  `burin-core` and `burin-writer` (not part of the installers yet)
+
 ## v0.1.1
 
 - Linux AppImage: no longer bundles libwayland, which crashed WebKit on newer
