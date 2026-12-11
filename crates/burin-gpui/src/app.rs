@@ -1253,7 +1253,8 @@ fn toggle(
         .child(label)
 }
 
-#[cfg(test)]
+// Headless screenshots use the wgpu renderer, which GPUI only provides on Linux.
+#[cfg(all(test, target_os = "linux"))]
 mod screenshots;
 
 #[cfg(test)]
