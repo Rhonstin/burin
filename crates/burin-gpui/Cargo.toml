@@ -1,0 +1,41 @@
+[package]
+name = "burin-gpui"
+description = "Burin with a native GPUI front end (proof of concept)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "burin-gpui"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+burin-core = { path = "../burin-core" }
+futures = "0.3"
+getrandom = "0.4.3"
+gpui = "0.3.0"
+# wayland/x11 are NOT default: without them the app silently runs headless (no window).
+# x11 also needs libxkbcommon-x11-devel at link time; add it with `--features x11`.
+gpui_platform = { version = "0.3.0", features = ["wayland"] }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+unicode-segmentation = "1.10"
+
+[target."cfg(unix)".dependencies]
+libc = "0.2.189"
+
+[target."cfg(windows)".dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[features]
+x11 = ["gpui_platform/x11"]
+
+[dev-dependencies]
+gpui = { version = "0.3.0", features = ["test-support"] }
+gpui_platform = { version = "0.3.0", features = ["test-support"] }
+image = { version = "0.25.1", default-features = false, features = ["png"] }
+
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+gpui_renderer_wgpu = "0.3.0"

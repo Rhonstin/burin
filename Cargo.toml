@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/burin-core", "crates/burin-writer", "src-tauri"]
+members = ["crates/burin-core", "crates/burin-writer", "crates/burin-gpui", "src-tauri"]
 
 [workspace.package]
 version = "0.1.1"
